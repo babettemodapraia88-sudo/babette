@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babette — Painel de Produtos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #13a9db;
+    --ink-deep: #3cc5f3;
+    --teal: #53d4ff;
+    --sand: #def7ff;
+    --sand-warm: #bceeff;
+    --gold: #df9713;
+    --gold-bright: #fdad00;
+    --coral: #f03813;
+    --coral-soft: #ee8266;
+    --cream: #ffffff;
+    --line: rgba(23, 63, 112, 0.14);
+    --ok: #1a9c6b;
+    --shadow: 0 30px 60px -30px rgba(8, 89, 189, 0.22);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:#123047;
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; margin:0; letter-spacing:-0.01em; color:var(--ink);}
+  img{max-width:100%; display:block;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:linear-gradient(to right, var(--ink) 0%, var(--ink-deep) 60%, #8fe3ff 100%);
+    padding:26px 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    box-shadow:0 10px 30px -18px rgba(0,0,0,0.35);
+  }
+  header h1{color:var(--cream); font-size:22px;}
+  header h1 small{display:block; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-bright); font-weight:800; margin-top:4px; font-family:'Manrope',sans-serif;}
+  header a.back{color:var(--cream); font-size:12.5px; text-decoration:underline; opacity:.9;}
+
+  main{max-width:1180px; margin:0 auto; padding:32px 24px 80px;}
+
+  /* ---------- TOOLBAR ---------- */
+  .toolbar{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    background:var(--cream); border:1px solid var(--line); border-radius:16px;
+    padding:18px 22px; margin-bottom:26px; box-shadow:var(--shadow);
+  }
+  .toolbar-info{font-size:13px; color:#4c6579; max-width:520px; line-height:1.5;}
+  .toolbar-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Manrope',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.02em;
+    border-radius:999px; padding:11px 20px; cursor:pointer; border:1px solid transparent;
+    transition:all .2s ease; display:inline-flex; align-items:center; gap:7px;
+  }
+  .btn-primary{background:var(--ink-deep); color:var(--cream);}
+  .btn-primary:hover{background:var(--ink);}
+  .btn-ghost{background:transparent; color:var(--ink-deep); border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--ink-deep);}
+  .btn-danger-ghost{background:transparent; color:var(--coral); border-color:rgba(240,56,19,.3);}
+  .btn-danger-ghost:hover{background:rgba(240,56,19,.06);}
+  input[type=file]{display:none;}
+
+  /* ---------- FORM (add/edit) ---------- */
+  .form-card{
+    background:var(--cream); border:1px solid var(--line); border-radius:18px;
+    padding:26px 26px 22px; margin-bottom:34px; box-shadow:var(--shadow);
+  }
+  .form-card h2{font-size:19px; margin-bottom:4px;}
+  .form-sub{font-size:12.5px; color:#6b7a8a; margin-bottom:18px;}
+  .form-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:14px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; color:#4c6579;}
+  .field input[type=text], .field input[type=number], .field select{
+    font-family:'Manrope',sans-serif; font-size:14px; padding:10px 12px;
+    border:1px solid var(--line); border-radius:10px; background:#fbfdff; color:#123047;
+  }
+  .field input:focus, .field select:focus{outline:2px solid var(--ink-deep); outline-offset:1px;}
+  .price-input{position:relative;}
+  .price-input span{position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:13px; color:#6b7a8a; pointer-events:none;}
+  .price-input input{padding-left:32px !important;}
+  .sizes-check{display:flex; gap:10px; flex-wrap:wrap;}
+  .sizes-check label{
+    display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#123047;
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer; user-select:none;
+    transition:all .2s ease;
+  }
+  .sizes-check input{accent-color:var(--ink-deep);}
+  .sizes-check label:has(input:checked){background:var(--sand); border-color:var(--ink-deep); color:var(--ink);}
+  .img-preview{
+    width:64px; height:64px; border-radius:10px; overflow:hidden; border:1px solid var(--line);
+    background:var(--sand) center/cover no-repeat; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:9px; color:#6b7a8a; text-align:center;
+  }
+  .img-row{display:flex; gap:12px; align-items:flex-end;}
+  .img-row .field{flex:1;}
+  .form-actions{display:flex; gap:10px; margin-top:18px; justify-content:flex-end;}
+
+  /* ---------- FILTER / SEARCH ---------- */
+  .list-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;}
+  .list-head h2{font-size:19px;}
+  .search-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .search-row input, .search-row select{
+    font-family:'Manrope',sans-serif; font-size:13px; padding:9px 13px; border:1px solid var(--line);
+    border-radius:999px; background:var(--cream); color:#123047;
+  }
+
+  /* ---------- PRODUCT TABLE ---------- */
+  .cat-group{margin-bottom:30px;}
+  .cat-title{
+    font-size:12px; text-transform:uppercase; letter-spacing:.16em; font-weight:800; color:var(--gold);
+    margin-bottom:10px; padding-left:2px;
+  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:16px;}
+  .pcard{
+    background:var(--cream); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .pcard-img{width:100%; aspect-ratio:4/5; background:var(--sand) center/cover no-repeat; position:relative;}
+  .pcard-img .noimg{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:#7c93a3; text-align:center; padding:10px;
+  }
+  .pcard-badge{
+    position:absolute; top:10px; left:10px; background:var(--gold-bright); color:#123047;
+    font-size:10px; font-weight:800; padding:4px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:.04em;
+  }
+  .pcard-body{padding:14px 14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .pcard-body h3{font-size:14.5px; line-height:1.3;}
+  .pcard-price{font-family:'Fraunces',serif; font-weight:600; font-size:15px; color:var(--ink);}
+  .pcard-price::before{content:"R$ "; font-size:10px; opacity:.6;}
+  .pcard-sizes{font-size:10.5px; color:#7c93a3; letter-spacing:.03em;}
+  .pcard-actions{display:flex; gap:8px; margin-top:auto; padding-top:10px;}
+  .pcard-actions button{flex:1; font-size:11.5px; padding:8px 10px; border-radius:999px; font-weight:700; cursor:pointer; border:1px solid transparent; font-family:'Manrope',sans-serif;}
+  .btn-edit-sm{background:var(--sand); color:var(--ink);}
+  .btn-edit-sm:hover{background:var(--sand-warm);}
+  .btn-del-sm{background:transparent; color:var(--coral); border-color:rgba(240,56,19,.3);}
+  .btn-del-sm:hover{background:rgba(240,56,19,.06);}
+
+  .empty-state{
+    text-align:center; padding:60px 20px; color:#7c93a3; font-size:14px;
+    border:1px dashed var(--line); border-radius:16px; background:var(--cream);
+  }
+
+  /* ---------- TOAST ---------- */
+  #toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#123047; color:#fff; font-size:13px; font-weight:600; padding:12px 22px;
+    border-radius:999px; opacity:0; pointer-events:none; transition:all .3s ease; z-index:999;
+    box-shadow:0 20px 40px -12px rgba(0,0,0,.4);
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:720px){
+    .form-grid{grid-template-columns:1fr 1fr;}
+    .form-grid .field.full{grid-column:1/-1;}
+  }
+  @media (max-width:520px){
+    .form-grid{grid-template-columns:1fr;}
+    header{padding:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Painel de Produtos<small>Babette Moda Praia</small></h1>
+  <a class="back" href="babette-moda-praia.html">← voltar para o site</a>
+</header>
+
+<main>
+
+  <div class="toolbar">
+    <div class="toolbar-info">
+      <span id="sync-status" style="display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--ok); margin-bottom:6px;">
+        <span style="width:8px; height:8px; border-radius:50%; background:var(--ok); display:inline-block;"></span>
+        Conectado ao site — o que você editar aqui já aparece em <strong>babette-moda-praia.html</strong> neste mesmo navegador.
+      </span><br>
+      Para que as mudanças apareçam para <strong>todo mundo</strong> (não só neste navegador), clique em <strong>Baixar products.json</strong> e substitua o arquivo no seu repositório do GitHub.
+    </div>
+    <div class="toolbar-actions">
+      <label class="btn btn-ghost" for="import-file">↑ Importar JSON</label>
+      <input type="file" id="import-file" accept="application/json">
+      <button class="btn btn-ghost" id="btn-copy">⧉ Copiar JSON</button>
+      <button class="btn btn-danger-ghost" id="btn-reset-local">↺ Usar catálogo publicado</button>
+      <button class="btn btn-primary" id="btn-download">⬇ Baixar products.json</button>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <h2 id="form-title">Novo produto</h2>
+    <div class="form-sub" id="form-sub">Preencha os dados abaixo e clique em adicionar.</div>
+
+    <form id="product-form">
+      <input type="hidden" id="f-id">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="f-name">Nome do produto</label>
+          <input type="text" id="f-name" placeholder="Ex: Biquíni Verde Limão" required>
+        </div>
+
+        <div class="field">
+          <label for="f-price">Preço</label>
+          <div class="price-input">
+            <span>R$</span>
+            <input type="text" id="f-price" placeholder="89,00" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-cat">Categoria</label>
+          <select id="f-cat">
+            <option value="biquini">Biquíni</option>
+            <option value="maio">Maiô</option>
+            <option value="acessorio">Acessório</option>
+            <option value="saida">Saída de praia</option>
+            <option value="masculino">Masculino</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-badge">Selo (opcional)</label>
+          <input type="text" id="f-badge" placeholder="Ex: Novo">
+        </div>
+
+        <div class="field full img-row">
+          <div class="field" style="flex:1;">
+            <label for="f-img">Arquivo da imagem</label>
+            <input type="text" id="f-img" placeholder="Ex: biquiniverde.png">
+          </div>
+          <div class="img-preview" id="f-img-preview">sem imagem</div>
+        </div>
+
+        <div class="field full">
+          <label for="f-alt">Texto alternativo da imagem</label>
+          <input type="text" id="f-alt" placeholder="Descrição curta da foto (acessibilidade)">
+        </div>
+
+        <div class="field full">
+          <label>Tamanhos disponíveis</label>
+          <div class="sizes-check">
+            <label><input type="checkbox" value="P"> P</label>
+            <label><input type="checkbox" value="M"> M</label>
+            <label><input type="checkbox" value="G"> G</label>
+            <label><input type="checkbox" value="GG"> GG</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-edit" style="display:none;">cancelar edição</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit">+ Adicionar produto</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="list-head">
+    <h2>Catálogo <span id="total-count" style="color:#7c93a3; font-family:'Manrope',sans-serif; font-weight:600; font-size:14px;"></span></h2>
+    <div class="search-row">
+      <input type="text" id="search" placeholder="Buscar por nome…">
+      <select id="filter-cat">
+        <option value="">Todas as categorias</option>
+        <option value="biquini">Biquíni</option>
+        <option value="maio">Maiô</option>
+        <option value="acessorio">Acessório</option>
+        <option value="saida">Saída de praia</option>
+        <option value="masculino">Masculino</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="catalog"></div>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'babette_products_admin';
+const CAT_LABELS = { biquini:'Biquínis', maio:'Maiôs', acessorio:'Acessórios', saida:'Saída de Praia', masculino:'Masculino' };
+let products = [];
+let editingId = null;
+
+/* ---------- CARREGAR DADOS ---------- */
+function loadProducts() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      products = JSON.parse(saved);
+      renderCatalog();
+      updateSyncBadge();
+      return;
+    } catch (e) { /* segue para o fetch */ }
+  }
+  fetch('products.json', { cache: 'no-store' })
+    .then(r => r.json())
+    .then(data => { products = data; renderCatalog(); updateSyncBadge(); })
+    .catch(() => {
+      showToast('Não encontrei products.json — comece adicionando produtos abaixo.');
+      products = [];
+      renderCatalog();
+      updateSyncBadge();
+    });
+}
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  updateSyncBadge();
+}
+
+function updateSyncBadge() {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+  if (hasLocal) {
+    el.innerHTML = '<span style="width:8px; height:8px; border-radius:50%; background:var(--ok); display:inline-block;"></span> Conectado ao site — o que você editar aqui já aparece em <strong>babette-moda-praia.html</strong> neste mesmo navegador.';
+    el.style.color = 'var(--ok)';
+  } else {
+    el.innerHTML = '<span style="width:8px; height:8px; border-radius:50%; background:var(--gold-bright); display:inline-block;"></span> Mostrando o catálogo publicado (products.json) — ainda sem alterações locais.';
+    el.style.color = 'var(--gold)';
+  }
+}
+
+/* ---------- HELPERS ---------- */
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function nextId() {
+  return products.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- RENDER CATÁLOGO ---------- */
+function renderCatalog() {
+  const catalog = document.getElementById('catalog');
+  const search = document.getElementById('search').value.trim().toLowerCase();
+  const catFilter = document.getElementById('filter-cat').value;
+
+  const filtered = products.filter(p => {
+    const matchesSearch = !search || (p.name || '').toLowerCase().includes(search);
+    const matchesCat = !catFilter || p.cat === catFilter;
+    return matchesSearch && matchesCat;
+  });
+
+  document.getElementById('total-count').textContent =
+    products.length ? `(${filtered.length} de ${products.length})` : '';
+
+  if (!products.length) {
+    catalog.innerHTML = '<div class="empty-state">Nenhum produto cadastrado ainda. Use o formulário acima para adicionar o primeiro.</div>';
+    return;
+  }
+  if (!filtered.length) {
+    catalog.innerHTML = '<div class="empty-state">Nenhum produto encontrado para esse filtro.</div>';
+    return;
+  }
+
+  // Agrupa por categoria, respeitando a ordem de CAT_LABELS
+  const order = Object.keys(CAT_LABELS);
+  const groups = {};
+  filtered.forEach(p => {
+    const c = p.cat || 'outros';
+    (groups[c] = groups[c] || []).push(p);
+  });
+
+  const cats = Object.keys(groups).sort((a, b) => {
+    const ia = order.indexOf(a), ib = order.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+
+  catalog.innerHTML = cats.map(cat => `
+    <div class="cat-group">
+      <div class="cat-title">${escapeHtml(CAT_LABELS[cat] || cat)} · ${groups[cat].length}</div>
+      <div class="grid">
+        ${groups[cat].map(productCardHTML).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function productCardHTML(p) {
+  const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+  return `
+    <div class="pcard">
+      <div class="pcard-img" style="${p.img ? `background-image:url('${escapeHtml(p.img)}')` : ''}">
+        ${p.img ? '' : '<div class="noimg">sem imagem<br>' + escapeHtml(p.img || '') + '</div>'}
+        ${p.badge ? `<span class="pcard-badge">${escapeHtml(p.badge)}</span>` : ''}
+      </div>
+      <div class="pcard-body">
+        <h3>${escapeHtml(p.name || '(sem nome)')}</h3>
+        <div class="pcard-price">${escapeHtml(p.price || '0,00')}</div>
+        <div class="pcard-sizes">${sizes.length ? 'Tamanhos: ' + sizes.join(', ') : 'Tamanho único'}</div>
+        <div class="pcard-actions">
+          <button class="btn-edit-sm" onclick="startEdit(${p.id})">editar</button>
+          <button class="btn-del-sm" onclick="deleteProduct(${p.id})">remover</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- IMAGEM: PREVIEW NO FORM ---------- */
+document.getElementById('f-img').addEventListener('input', e => {
+  const val = e.target.value.trim();
+  const box = document.getElementById('f-img-preview');
+  if (!val) { box.style.backgroundImage = ''; box.textContent = 'sem imagem'; return; }
+  const img = new Image();
+  img.onload = () => { box.style.backgroundImage = `url('${val}')`; box.style.backgroundSize = 'cover'; box.style.backgroundPosition = 'center'; box.textContent = ''; };
+  img.onerror = () => { box.style.backgroundImage = ''; box.textContent = 'não encontrada'; };
+  img.src = val;
+});
+
+/* ---------- FORM: ADICIONAR / SALVAR EDIÇÃO ---------- */
+document.getElementById('product-form').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const name  = document.getElementById('f-name').value.trim();
+  const price = document.getElementById('f-price').value.trim().replace(/^R\$\s*/, '');
+  const cat   = document.getElementById('f-cat').value;
+  const badge = document.getElementById('f-badge').value.trim();
+  const img   = document.getElementById('f-img').value.trim();
+  const alt   = document.getElementById('f-alt').value.trim();
+  const sizes = Array.from(document.querySelectorAll('.sizes-check input:checked')).map(i => i.value);
+
+  if (!name || !price) { showToast('Preencha ao menos nome e preço.'); return; }
+
+  if (editingId !== null) {
+    const p = products.find(p => p.id === editingId);
+    if (p) Object.assign(p, { name, price, cat, badge, img, alt, sizes });
+    showToast('Produto atualizado!');
+  } else {
+    products.push({ id: nextId(), name, price, cat, img, alt, badge, sizes });
+    showToast('Produto adicionado!');
+  }
+
+  persist();
+  renderCatalog();
+  resetForm();
+});
+
+function startEdit(id) {
+  const p = products.find(p => p.id === id);
+  if (!p) return;
+  editingId = id;
+
+  document.getElementById('f-id').value = p.id;
+  document.getElementById('f-name').value = p.name || '';
+  document.getElementById('f-price').value = p.price || '';
+  document.getElementById('f-cat').value = p.cat || 'biquini';
+  document.getElementById('f-badge').value = p.badge || '';
+  document.getElementById('f-img').value = p.img || '';
+  document.getElementById('f-alt').value = p.alt || '';
+  document.querySelectorAll('.sizes-check input').forEach(i => {
+    i.checked = Array.isArray(p.sizes) && p.sizes.includes(i.value);
+  });
+  document.getElementById('f-img').dispatchEvent(new Event('input'));
+
+  document.getElementById('form-title').textContent = 'Editando: ' + (p.name || '');
+  document.getElementById('form-sub').textContent = 'Altere os campos e clique em salvar alterações.';
+  document.getElementById('btn-submit').textContent = '✓ Salvar alterações';
+  document.getElementById('btn-cancel-edit').style.display = 'inline-flex';
+
+  document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetForm() {
+  editingId = null;
+  document.getElementById('product-form').reset();
+  document.getElementById('f-img-preview').style.backgroundImage = '';
+  document.getElementById('f-img-preview').textContent = 'sem imagem';
+  document.getElementById('form-title').textContent = 'Novo produto';
+  document.getElementById('form-sub').textContent = 'Preencha os dados abaixo e clique em adicionar.';
+  document.getElementById('btn-submit').textContent = '+ Adicionar produto';
+  document.getElementById('btn-cancel-edit').style.display = 'none';
+}
+document.getElementById('btn-cancel-edit').addEventListener('click', resetForm);
+
+/* ---------- REMOVER ---------- */
+function deleteProduct(id) {
+  const p = products.find(p => p.id === id);
+  if (!p) return;
+  if (!confirm(`Remover "${p.name}" do catálogo?`)) return;
+  products = products.filter(p => p.id !== id);
+  persist();
+  if (editingId === id) resetForm();
+  renderCatalog();
+  showToast('Produto removido.');
+}
+
+/* ---------- FILTROS ---------- */
+document.getElementById('search').addEventListener('input', renderCatalog);
+document.getElementById('filter-cat').addEventListener('change', renderCatalog);
+
+/* ---------- EXPORTAR / IMPORTAR ---------- */
+document.getElementById('btn-download').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'products.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast('Download iniciado — substitua o products.json no seu repositório.');
+});
+
+document.getElementById('btn-copy').addEventListener('click', () => {
+  const text = JSON.stringify(products, null, 2);
+  navigator.clipboard.writeText(text)
+    .then(() => showToast('JSON copiado! Cole no products.json do GitHub.'))
+    .catch(() => showToast('Não foi possível copiar automaticamente.'));
+});
+
+document.getElementById('btn-reset-local').addEventListener('click', () => {
+  if (!confirm('Isso descarta as alterações salvas neste navegador e recarrega o products.json publicado. Continuar?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  resetForm();
+  fetch('products.json', { cache: 'no-store' })
+    .then(r => r.json())
+    .then(data => { products = data; renderCatalog(); updateSyncBadge(); showToast('Catálogo publicado recarregado.'); })
+    .catch(() => { products = []; renderCatalog(); updateSyncBadge(); showToast('Não encontrei products.json.'); });
+});
+
+document.getElementById('import-file').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    try {
+      const data = JSON.parse(evt.target.result);
+      if (!Array.isArray(data)) throw new Error('formato inválido');
+      products = data;
+      persist();
+      renderCatalog();
+      showToast('Catálogo importado com sucesso!');
+    } catch (err) {
+      showToast('Arquivo inválido — verifique se é um products.json válido.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+loadProducts();
+</script>
+</body>
+</html>

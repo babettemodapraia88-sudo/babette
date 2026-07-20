@@ -1,0 +1,607 @@
+[
+  {
+    "id": 1,
+    "name": "Biquíni Verde Limão",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biquiniverde.png",
+    "alt": "Biquíni Verde Limão",
+    "badge": "Novo",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Biquíni Vermelho Curtininha",
+    "price": "75,00",
+    "cat": "biquini",
+    "img": "biquinivermelho.png",
+    "alt": "Biquíni Vermelho Curtininha",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Biquíni Branco",
+    "price": "75,00",
+    "cat": "biquini",
+    "img": "biquinibranco.png",
+    "alt": "Biquíni Branco",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Biquíni Pink",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biquinipink.png",
+    "alt": "Biquíni Pink",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Biquíni Terracota",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biquiniterracota.png",
+    "alt": "Biquíni Terracota",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Biquíni Coral",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biquinicoral.png",
+    "alt": "Biquíni Coral",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Biquíni Verde",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biqverde.png",
+    "alt": "Biquíni Verde",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Biquíni Metalizado Verde",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biquiniverdeescuro.png",
+    "alt": "Biquíni Verde",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Biquíni Marrom",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biquinimarrom.png",
+    "alt": "Biquíni Marrom",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Biquíni Oncinha Marrom",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biqmarrom.png",
+    "alt": "Biquíni Marrom",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Biquíni Verde Neon",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biquiniverdeneon.png",
+    "alt": "Biquíni Verde Neon",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Biquíni Laranja Neon",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biqlaranja.png",
+    "alt": "Biquíni Laranja Neon",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Biquíni Azul",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biqazul.jpg",
+    "alt": "Biquíni Azul ",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Biquíni Azul Plus Size",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biqazulplus.jpg",
+    "alt": "Biquíni Azul Plus Size",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Biquíni Plus Size",
+    "price": "89,00",
+    "cat": "biquini",
+    "img": "biqpreto.png",
+    "alt": "Biquíni Plus Size",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Maiô Sereia Decote V",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maiopreto.png",
+    "alt": "Maiô Sereia Decote V",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Maiô Marrom",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maiodecotequadrado.png",
+    "alt": "Maiô Marrom",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Maiô Marrom",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maiodecoteamarrado.png",
+    "alt": "Maiô Marrom",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Maiô Coral",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maiocoral2.png",
+    "alt": "Maiô Coral",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Maiô Marrom",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maiomarrom.png",
+    "alt": "Maiô Marrom",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Maiô Preto",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maiopretodecorado.png",
+    "alt": "Maiô Preto",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Maiô Verde",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maioverde.png",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Maiô Marrom",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maiomarromescuro.png",
+    "alt": "Maiô Marrom",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Maiô Verde com decote em V",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maioverdedecotev.png",
+    "alt": "Maiô Verde com decote em V",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Maiô Coral com decote V",
+    "price": "115,00",
+    "cat": "maio",
+    "img": "maiovcoral.png",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Chapéu Preto",
+    "price": "36,00",
+    "cat": "acessorio",
+    "img": "chapeu.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": []
+  },
+  {
+    "id": 27,
+    "name": "Bolsa Oxente",
+    "price": "48,00",
+    "cat": "acessorio",
+    "img": "bolsaoxente.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": []
+  },
+  {
+    "id": 28,
+    "name": "Bolsa Verde",
+    "price": "110,00",
+    "cat": "acessorio",
+    "img": "bolsaverde.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": []
+  },
+  {
+    "id": 29,
+    "name": "Bolsa",
+    "price": "110,00",
+    "cat": "acessorio",
+    "img": "bolda.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": []
+  },
+  {
+    "id": 30,
+    "name": "Macacão",
+    "price": "89,00",
+    "cat": "saida",
+    "img": "macacao.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Macacão  Colorido",
+    "price": "89,00",
+    "cat": "saida",
+    "img": "macacaogeometrico.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Conjunto  Saída",
+    "price": "69,00",
+    "cat": "saida",
+    "img": "saida.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Canga",
+    "price": "47,00",
+    "cat": "saida",
+    "img": "toalha.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": []
+  },
+  {
+    "id": 34,
+    "name": "Sunga",
+    "price": "48,00",
+    "cat": "masculino",
+    "img": "sunga.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Camisa Térmica",
+    "price": "68,00",
+    "cat": "masculino",
+    "img": "camisasol.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Short Saída",
+    "price": "27,00",
+    "cat": "saida",
+    "img": "shortstrico.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Short Térmico",
+    "price": "55,00",
+    "cat": "saida",
+    "img": "shortsrosaebranco.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Calça Estampada",
+    "price": "89,00",
+    "cat": "saida",
+    "img": "calcaestampada.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Conjunto Térmico",
+    "price": "123,00",
+    "cat": "saida",
+    "img": "conjuntoverde.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Short",
+    "price": "27,00",
+    "cat": "saida",
+    "img": "short estampado.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Vestido",
+    "price": "89,00",
+    "cat": "saida",
+    "img": "vestido.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Short Amarração",
+    "price": "55,00",
+    "cat": "saida",
+    "img": "short.jpg",
+    "alt": "",
+    "badge": "",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  }
+]

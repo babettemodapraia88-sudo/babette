@@ -102,6 +102,9 @@
   }
   .img-row{display:flex; gap:12px; align-items:flex-end;}
   .img-row .field{flex:1;}
+  .img-upload-row{display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap;}
+  .btn-upload{padding:8px 16px; font-size:11.5px;}
+  .img-upload-hint{font-size:11px; color:#6b7a8a;}
   .form-actions{display:flex; gap:10px; margin-top:18px; justify-content:flex-end;}
 
   /* ---------- FILTER / SEARCH ---------- */
@@ -167,6 +170,47 @@
     .form-grid{grid-template-columns:1fr;}
     header{padding:20px;}
   }
+
+  /* ---------- TABS ---------- */
+  .tabs{
+    display:flex; gap:8px; margin-bottom:26px; border-bottom:1px solid var(--line);
+  }
+  .tab-btn{
+    font-family:'Manrope',sans-serif; font-weight:700; font-size:13.5px; letter-spacing:.02em;
+    background:none; border:none; cursor:pointer; padding:12px 18px; color:#6b7a8a;
+    border-bottom:2px solid transparent; margin-bottom:-1px; transition:all .2s ease;
+  }
+  .tab-btn:hover{color:var(--ink);}
+  .tab-btn.active{color:var(--ink); border-bottom-color:var(--ink-deep);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ---------- IMAGES TAB ---------- */
+  .img-tab-intro{
+    background:var(--cream); border:1px solid var(--line); border-radius:16px;
+    padding:16px 20px; margin-bottom:22px; box-shadow:var(--shadow); font-size:13px; color:#4c6579; line-height:1.6;
+  }
+  .img-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:16px;}
+  .img-pcard{
+    background:var(--cream); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .img-pcard-thumb{width:100%; aspect-ratio:4/5; background:var(--sand) center/cover no-repeat; position:relative;}
+  .img-pcard-thumb .noimg{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:#7c93a3; text-align:center; padding:10px;
+  }
+  .img-pcard-body{padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px;}
+  .img-pcard-body h3{font-size:13.5px; line-height:1.3;}
+  .img-pcard-status{font-size:11px; color:#7c93a3;}
+  .img-pcard-status.ok{color:var(--ok); font-weight:700;}
+  .img-swap-label{
+    display:block; text-align:center; font-family:'Manrope',sans-serif; font-weight:700; font-size:11.5px;
+    letter-spacing:.02em; padding:9px 10px; border-radius:999px; cursor:pointer;
+    background:var(--sand); color:var(--ink); border:1px solid var(--line); transition:all .2s ease;
+  }
+  .img-swap-label:hover{background:var(--sand-warm); border-color:var(--ink-deep);}
+  .img-swap-input{display:none;}
 </style>
 </head>
 <body>
@@ -177,6 +221,13 @@
 </header>
 
 <main>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabbtn-produtos" onclick="switchTab('produtos')">Produtos</button>
+    <button class="tab-btn" id="tabbtn-imagens" onclick="switchTab('imagens')">↑ Enviar imagens</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-produtos">
 
   <div class="toolbar">
     <div class="toolbar-info">
@@ -235,6 +286,11 @@
           <div class="field" style="flex:1;">
             <label for="f-img">Arquivo da imagem</label>
             <input type="text" id="f-img" placeholder="Ex: biquiniverde.png">
+            <div class="img-upload-row">
+              <label class="btn btn-ghost btn-upload" for="f-img-upload">↑ Enviar imagem do computador</label>
+              <input type="file" id="f-img-upload" accept="image/*">
+              <span class="img-upload-hint" id="img-upload-hint"></span>
+            </div>
           </div>
           <div class="img-preview" id="f-img-preview">sem imagem</div>
         </div>
@@ -278,6 +334,28 @@
   </div>
 
   <div id="catalog"></div>
+
+  </div><!-- /#tab-produtos -->
+
+  <div class="tab-panel" id="tab-imagens">
+    <div class="img-tab-intro">
+      Envie uma foto do computador para cada produto abaixo — ela substitui a imagem atual e já aparece em
+      <strong>babette-moda-praia.html</strong> neste navegador assim que você enviar. Para publicar para todo mundo,
+      volte na aba <strong>Produtos</strong> e clique em <strong>Baixar products.json</strong> (ou copiar JSON) no final.
+    </div>
+    <div class="search-row" style="margin-bottom:16px;">
+      <input type="text" id="img-search" placeholder="Buscar produto por nome…" oninput="renderImagesTab()">
+      <select id="img-filter-cat" onchange="renderImagesTab()">
+        <option value="">Todas as categorias</option>
+        <option value="biquini">Biquíni</option>
+        <option value="maio">Maiô</option>
+        <option value="acessorio">Acessório</option>
+        <option value="saida">Saída de praia</option>
+        <option value="masculino">Masculino</option>
+      </select>
+    </div>
+    <div class="img-grid" id="img-grid"></div>
+  </div><!-- /#tab-imagens -->
 
 </main>
 
@@ -423,6 +501,54 @@ document.getElementById('f-img').addEventListener('input', e => {
   img.src = val;
 });
 
+/* ---------- IMAGEM: UPLOAD DIRETO DO COMPUTADOR ---------- */
+document.getElementById('f-img-upload').addEventListener('change', e => {
+  const file = e.target.files[0];
+  const hint = document.getElementById('img-upload-hint');
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    hint.textContent = 'Selecione um arquivo de imagem válido.';
+    e.target.value = '';
+    return;
+  }
+
+  hint.textContent = 'Processando imagem…';
+
+  const reader = new FileReader();
+  reader.onload = evt => {
+    const img = new Image();
+    img.onload = () => {
+      // Redimensiona (lado maior até 1000px) e comprime para manter o catálogo leve
+      const MAX = 1000;
+      let { width, height } = img;
+      if (width > MAX || height > MAX) {
+        if (width > height) { height = Math.round(height * MAX / width); width = MAX; }
+        else { width = Math.round(width * MAX / height); height = MAX; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+      const fImg = document.getElementById('f-img');
+      fImg.value = dataUrl;
+      fImg.dispatchEvent(new Event('input'));
+
+      const kb = Math.round(dataUrl.length * 0.75 / 1024);
+      hint.textContent = `Imagem enviada e embutida no produto (~${kb} KB).`;
+      e.target.value = '';
+    };
+    img.onerror = () => { hint.textContent = 'Não foi possível ler essa imagem.'; e.target.value = ''; };
+    img.src = evt.target.result;
+  };
+  reader.onerror = () => { hint.textContent = 'Erro ao ler o arquivo.'; e.target.value = ''; };
+  reader.readAsDataURL(file);
+});
+
 /* ---------- FORM: ADICIONAR / SALVAR EDIÇÃO ---------- */
 document.getElementById('product-form').addEventListener('submit', e => {
   e.preventDefault();
@@ -468,6 +594,9 @@ function startEdit(id) {
   });
   document.getElementById('f-img').dispatchEvent(new Event('input'));
 
+  const hint = document.getElementById('img-upload-hint');
+  hint.textContent = (p.img || '').startsWith('data:') ? 'Este produto já tem uma imagem embutida. Envie outra para substituir.' : '';
+
   document.getElementById('form-title').textContent = 'Editando: ' + (p.name || '');
   document.getElementById('form-sub').textContent = 'Altere os campos e clique em salvar alterações.';
   document.getElementById('btn-submit').textContent = '✓ Salvar alterações';
@@ -481,6 +610,7 @@ function resetForm() {
   document.getElementById('product-form').reset();
   document.getElementById('f-img-preview').style.backgroundImage = '';
   document.getElementById('f-img-preview').textContent = 'sem imagem';
+  document.getElementById('img-upload-hint').textContent = '';
   document.getElementById('form-title').textContent = 'Novo produto';
   document.getElementById('form-sub').textContent = 'Preencha os dados abaixo e clique em adicionar.';
   document.getElementById('btn-submit').textContent = '+ Adicionar produto';
@@ -554,6 +684,97 @@ document.getElementById('import-file').addEventListener('change', e => {
   reader.readAsText(file);
   e.target.value = '';
 });
+
+/* ---------- ABAS ---------- */
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.getElementById('tabbtn-' + name).classList.add('active');
+  if (name === 'imagens') renderImagesTab();
+}
+
+/* ---------- ABA: ENVIAR IMAGENS ---------- */
+function renderImagesTab() {
+  const grid = document.getElementById('img-grid');
+  const search = document.getElementById('img-search').value.trim().toLowerCase();
+  const catFilter = document.getElementById('img-filter-cat').value;
+
+  const filtered = products.filter(p => {
+    const matchesSearch = !search || (p.name || '').toLowerCase().includes(search);
+    const matchesCat = !catFilter || p.cat === catFilter;
+    return matchesSearch && matchesCat;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state">Nenhum produto encontrado.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(imgCardHTML).join('');
+}
+
+function imgCardHTML(p) {
+  const isEmbedded = (p.img || '').startsWith('data:');
+  return `
+    <div class="img-pcard">
+      <div class="img-pcard-thumb" style="${p.img ? `background-image:url('${escapeHtml(p.img)}')` : ''}">
+        ${p.img ? '' : '<div class="noimg">sem imagem</div>'}
+      </div>
+      <div class="img-pcard-body">
+        <h3>${escapeHtml(p.name || '(sem nome)')}</h3>
+        <div class="img-pcard-status ${isEmbedded ? 'ok' : ''}">${isEmbedded ? '✓ imagem enviada' : escapeHtml(p.img || 'sem arquivo definido')}</div>
+        <label class="img-swap-label" for="img-swap-${p.id}">↑ Trocar imagem</label>
+        <input class="img-swap-input" type="file" id="img-swap-${p.id}" accept="image/*" onchange="handleImageSwap(${p.id}, this)">
+      </div>
+    </div>
+  `;
+}
+
+function handleImageSwap(id, inputEl) {
+  const file = inputEl.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    showToast('Selecione um arquivo de imagem válido.');
+    inputEl.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = evt => {
+    const img = new Image();
+    img.onload = () => {
+      // Redimensiona (lado maior até 1000px) e comprime para manter o catálogo leve
+      const MAX = 1000;
+      let { width, height } = img;
+      if (width > MAX || height > MAX) {
+        if (width > height) { height = Math.round(height * MAX / width); width = MAX; }
+        else { width = Math.round(width * MAX / height); height = MAX; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+      const p = products.find(p => p.id === id);
+      if (!p) return;
+      p.img = dataUrl;
+      persist();
+      renderImagesTab();
+      renderCatalog();
+      showToast(`Imagem de "${p.name}" atualizada!`);
+      inputEl.value = '';
+    };
+    img.onerror = () => { showToast('Não foi possível ler essa imagem.'); inputEl.value = ''; };
+    img.src = evt.target.result;
+  };
+  reader.onerror = () => { showToast('Erro ao ler o arquivo.'); inputEl.value = ''; };
+  reader.readAsDataURL(file);
+}
 
 loadProducts();
 </script>
